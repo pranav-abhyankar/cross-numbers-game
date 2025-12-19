@@ -1,4 +1,3 @@
-// src/App.jsx
 import React, { useState } from 'react';
 import CrossNumberGrid from './components/CrossNumberGrid';
 import DigitSelector from './components/DigitSelector';
@@ -36,14 +35,12 @@ function App() {
     clearValidation
   } = useValidation(level);
 
-  /* ---------- DROP ---------- */
   const handleDropDigit = (cellKey, digit) => {
     if (!usedDigits.includes(digit)) {
       setCellValue(cellKey, digit);
     }
   };
 
-  /* ---------- SUBMIT ---------- */
   const handleSubmit = () => {
     const result = validateCurrentState(cellValues);
     if (result.valid) {
@@ -51,7 +48,6 @@ function App() {
     }
   };
 
-  /* ---------- NEXT LEVEL ---------- */
   const handleNextLevel = () => {
     setTotalStars(prev => prev + level.stars);
     setAnimateStars(true);
@@ -68,7 +64,6 @@ function App() {
     }
   };
 
-  /* ---------- RESTART ---------- */
   const handleRestartGame = () => {
     setGameCompleted(false);
     setCurrentLevelIdx(0);
@@ -78,7 +73,6 @@ function App() {
     setShowIntro(true);
   };
 
-  /* ---------- FINAL SCREEN ---------- */
   if (gameCompleted) {
     return (
       <div className="final-congrats-overlay">
@@ -100,7 +94,6 @@ function App() {
     );
   }
 
-  /* ---------- GAME UI ---------- */
   return (
     <div className="app-container">
       {showIntro && <IntroOverlay onClose={() => setShowIntro(false)} />}
@@ -112,21 +105,23 @@ function App() {
       />
 
       <div className="main-content">
-        <h2 className="instruction-text">{level.instruction}</h2>
+        <div className="puzzle-layout">
+          <h2 className="instruction-text">{level.instruction}</h2>
 
-        {level.conditions.length > 0 && (
-          <ConditionDisplay
-            conditions={level.conditions}
-            validationResults={conditionValidations}
+          {level.conditions.length > 0 && (
+            <ConditionDisplay
+              conditions={level.conditions}
+              validationResults={conditionValidations}
+            />
+          )}
+
+          <CrossNumberGrid
+            grid={level.grid}
+            values={cellValues}
+            onDropDigit={handleDropDigit}
+            onClearCell={clearCell}
           />
-        )}
-
-        <CrossNumberGrid
-          grid={level.grid}
-          values={cellValues}
-          onDropDigit={handleDropDigit}
-          onClearCell={clearCell}
-        />
+        </div>
 
         <DigitSelector
           digits={level.availableDigits}

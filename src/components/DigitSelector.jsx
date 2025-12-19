@@ -1,4 +1,3 @@
-// src/components/DigitSelector.jsx
 import React from 'react';
 import '../styles/DigitSelector.css';
 

@@ -1,4 +1,3 @@
-// src/components/LevelHeader.jsx
 import React from 'react';
 import '../styles/LevelHeader.css';
 

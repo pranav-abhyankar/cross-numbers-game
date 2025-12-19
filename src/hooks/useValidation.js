@@ -1,4 +1,3 @@
-// src/hooks/useValidation.js
 import { useState, useCallback } from 'react';
 import { validatePuzzle } from '../utils/validator';
 
@@ -10,7 +9,6 @@ export const useValidation = (level) => {
     const result = validatePuzzle(level.grid, cellValues, level.conditions);
     setValidationResult(result);
     
-    // Update individual condition validations
     if (result.conditionResults) {
       const validations = {};
       result.conditionResults.forEach((condResult, idx) => {
@@ -28,7 +26,6 @@ export const useValidation = (level) => {
   }, []);
 
   const checkPartialValidation = useCallback((cellValues) => {
-    // For real-time feedback as user fills
     const allFilled = Object.keys(cellValues).length === level.grid.cells.length;
     
     if (allFilled) {

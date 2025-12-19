@@ -1,5 +1,3 @@
-// src/utils/gridHelper.js
-
 export const createGridMatrix = (grid) => {
   const matrix = Array(grid.rows).fill(null).map(() => 
     Array(grid.cols).fill(null)
@@ -23,7 +21,6 @@ export const getNumberCells = (grid, numberGroup) => {
   return grid.cells
     .filter(cell => cell.numberGroup === numberGroup || cell.numberGroup === 'both')
     .sort((a, b) => {
-      // Sort vertical cells by row, horizontal by column
       if (numberGroup === 1) return a.row - b.row;
       return a.col - b.col;
     });
@@ -43,10 +40,10 @@ export const extractNumberFromGrid = (grid, cellValues, numberGroup) => {
 export const getAdjacentCells = (row, col, grid) => {
   const adjacent = [];
   const directions = [
-    [-1, 0], // up
-    [1, 0],  // down
-    [0, -1], // left
-    [0, 1]   // right
+    [-1, 0], 
+    [1, 0],  
+    [0, -1], 
+    [0, 1]   
   ];
   
   directions.forEach(([dRow, dCol]) => {

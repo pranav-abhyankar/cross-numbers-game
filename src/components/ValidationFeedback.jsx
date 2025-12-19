@@ -16,7 +16,6 @@ const ValidationFeedback = ({
   return (
     <div className="validation-overlay">
       <div className="validation-modal">
-        {/* TITLE */}
         <h2 className="validation-title">
           {valid
             ? isFinalLevel
@@ -25,7 +24,6 @@ const ValidationFeedback = ({
             : 'Try Again'}
         </h2>
 
-        {/* MESSAGE */}
         <p className="validation-message">
           {message ||
             (valid
@@ -35,14 +33,12 @@ const ValidationFeedback = ({
               : 'Some conditions are not satisfied.')}
         </p>
 
-        {/* STAR INFO */}
         {valid && (
           <div className="star-reward">
             ⭐ Stars added
           </div>
         )}
 
-        {/* NUMBERS */}
         {numbers && (
           <div className="numbers-display">
             <div className="number-box">
@@ -57,7 +53,6 @@ const ValidationFeedback = ({
           </div>
         )}
 
-        {/* ERRORS */}
         {!valid && errors.length > 0 && (
           <div className="error-box">
             <ul className="error-list">
@@ -68,7 +63,6 @@ const ValidationFeedback = ({
           </div>
         )}
 
-        {/* ACTIONS */}
         <div className="validation-buttons">
           {valid && !isFinalLevel && onNextLevel && (
             <button onClick={onNextLevel} className="btn-next">

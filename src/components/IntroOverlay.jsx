@@ -1,4 +1,3 @@
-// src/components/IntroOverlay.jsx
 import React, { useState } from 'react';
 import '../styles/IntroOverlay.css';
 

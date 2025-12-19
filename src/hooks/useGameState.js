@@ -1,4 +1,3 @@
-// src/hooks/useGameState.js
 import { useState, useCallback } from 'react';
 
 export const useGameState = (initialLevel) => {
@@ -15,19 +14,16 @@ export const useGameState = (initialLevel) => {
   const setCellValue = useCallback((cellKey, digit) => {
     if (!cellKey) return;
 
-    // If cell already has a value, remove it from used digits
     if (cellValues[cellKey]) {
       const oldDigit = cellValues[cellKey];
       setUsedDigits(prev => prev.filter(d => d !== oldDigit));
     }
 
-    // Set new value
     setCellValues(prev => ({
       ...prev,
       [cellKey]: digit
     }));
     
-    // Add to used digits
     setUsedDigits(prev => [...prev, digit]);
   }, [cellValues]);
 

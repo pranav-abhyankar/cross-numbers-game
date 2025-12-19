@@ -1,4 +1,3 @@
-// src/utils/validator.js
 import { extractNumberFromGrid, isGridComplete } from './gridHelper';
 
 export const validatePuzzle = (grid, cellValues, conditions) => {
@@ -79,10 +78,6 @@ const validateCondition = (condition, numbers) => {
   }
 };
 
-/**
- * ✅ ROBUST & IMPLEMENTABLE RULE
- * Each number must have unique digits within itself
- */
 const validateNoRepeatWithinNumber = (numbers) => {
   const hasUniqueDigits = (numStr) => {
     const digits = numStr.split('');

@@ -1,4 +1,3 @@
-// src/components/ConditionDisplay.jsx
 import React from 'react';
 import '../styles/ConditionDisplay.css';
 

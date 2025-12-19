@@ -1,4 +1,3 @@
-// src/data/puzzleSchema.js
 const puzzleSchema = {
   levelId: "Q1",
   difficulty: "easy",

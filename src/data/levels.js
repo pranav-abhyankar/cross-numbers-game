@@ -1,6 +1,4 @@
 export const levels = [
-
-  /* ───────────────── LEVEL 1 ───────────────── */
   {
     id: "Q1",
     difficulty: "easy",
@@ -24,42 +22,36 @@ export const levels = [
     maxScore: 5
   },
 
-  /* ───────────────── LEVEL 2 ───────────────── */
- // 🔹 LEVEL 2 — UNIQUE DIGITS PER NUMBER (FIXED)
-{
-  id: "Q2",
-  difficulty: "easy",
-  stars: 2,
-  instruction: "Digits in each number must be unique.",
-  conditions: [
-    {
-      type: "no_repeat_within_number",
-      description: "Digits within each number must not repeat"
-    }
-  ],
-  grid: {
-    rows: 5,
-    cols: 5,
-    cells: [
-      // Number 1 (vertical) — 4 cells
-      { row: 0, col: 2, type: "input", numberGroup: 1 },
-      { row: 1, col: 2, type: "input", numberGroup: 1 },
-      { row: 2, col: 2, type: "input", numberGroup: "both" },
-      { row: 3, col: 2, type: "input", numberGroup: 1 },
+  {
+    id: "Q2",
+    difficulty: "easy",
+    stars: 2,
+    instruction: "Digits in each number must be unique.",
+    conditions: [
+      {
+        type: "no_repeat_within_number",
+        description: "Digits within each number must not repeat"
+      }
+    ],
+    grid: {
+      rows: 5,
+      cols: 5,
+      cells: [
+        { row: 0, col: 2, type: "input", numberGroup: 1 },
+        { row: 1, col: 2, type: "input", numberGroup: 1 },
+        { row: 2, col: 2, type: "input", numberGroup: "both" },
+        { row: 3, col: 2, type: "input", numberGroup: 1 },
 
-      // Number 2 (horizontal) — 4 cells
-      { row: 2, col: 0, type: "input", numberGroup: 2 },
-      { row: 2, col: 1, type: "input", numberGroup: 2 },
-      { row: 2, col: 3, type: "input", numberGroup: 2 },
-      { row: 2, col: 4, type: "input", numberGroup: 2 }
-    ]
+        { row: 2, col: 0, type: "input", numberGroup: 2 },
+        { row: 2, col: 1, type: "input", numberGroup: 2 },
+        { row: 2, col: 3, type: "input", numberGroup: 2 },
+        { row: 2, col: 4, type: "input", numberGroup: 2 }
+      ]
+    },
+    availableDigits: [1, 2, 3, 4, 5, 6, 7, 8],
+    maxScore: 7
   },
-  availableDigits: [1, 2, 3, 4, 5, 6, 7, 8],
-  maxScore: 7
-},
 
-
-  /* ───────────────── LEVEL 3 ───────────────── */
   {
     id: "Q3",
     difficulty: "medium",
@@ -96,7 +88,6 @@ export const levels = [
     maxScore: 10
   },
 
-  /* ───────────────── LEVEL 4 ───────────────── */
   {
     id: "Q4",
     difficulty: "medium",
@@ -124,12 +115,10 @@ export const levels = [
         { row: 2, col: 3, numberGroup: 2 }
       ]
     },
-    /* Possible N1 sums: 1+3+6 = 10, 2+3+5 = 10 */
     availableDigits: [1, 2, 3, 4, 7, 8],
     maxScore: 12
   },
 
-  /* ───────────────── LEVEL 5 ───────────────── */
   {
     id: "Q5",
     difficulty: "hard",
@@ -164,12 +153,10 @@ export const levels = [
         { row: 2, col: 3, numberGroup: 2 }
       ]
     },
-    /* Designed so N1 %3 == 0 possible */
     availableDigits: [1, 3, 6, 7, 9, 5, 2],
     maxScore: 15
   },
 
-  /* ───────────────── LEVEL 6 ───────────────── */
   {
     id: "Q6",
     difficulty: "expert",
@@ -205,12 +192,10 @@ export const levels = [
         { row: 2, col: 3, numberGroup: 2 }
       ]
     },
-    /* Carefully bounded digits */
     availableDigits: [1, 2, 3, 4, 5, 6, 7, 8],
     maxScore: 20
   },
 
-  /* ───────────────── LEVEL 7 ───────────────── */
   {
     id: "Q7",
     difficulty: "legendary",
@@ -256,7 +241,6 @@ export const levels = [
         { row: 2, col: 3, numberGroup: 2 }
       ]
     },
-    /* Engineered to satisfy all constraints */
     availableDigits: [1, 3, 6, 9, 2, 4, 5, 8],
     maxScore: 30
   }

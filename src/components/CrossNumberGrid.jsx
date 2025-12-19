@@ -1,4 +1,3 @@
-// src/components/CrossNumberGrid.jsx
 import React from 'react';
 import '../styles/CrossNumberGrid.css';
 
@@ -19,7 +18,6 @@ const CrossNumberGrid = ({ grid, values, onDropDigit, onClearCell }) => {
     gap: GAP
   };
 
-  // Build grid matrix
   const gridArray = Array(grid.rows)
     .fill(null)
     .map(() => Array(grid.cols).fill(null));
@@ -28,7 +26,6 @@ const CrossNumberGrid = ({ grid, values, onDropDigit, onClearCell }) => {
     gridArray[cell.row][cell.col] = cell;
   });
 
-  // 🔹 Anchor cells
   const verticalCells = grid.cells.filter(
     c => c.numberGroup === 1 || c.numberGroup === 'both'
   );
@@ -55,7 +52,6 @@ const CrossNumberGrid = ({ grid, values, onDropDigit, onClearCell }) => {
 
   return (
     <div style={wrapperStyle}>
-      {/* 🔹 Number 1 – ABOVE vertical */}
       <div
         className="number-label-outside vertical"
         style={{
@@ -70,7 +66,6 @@ const CrossNumberGrid = ({ grid, values, onDropDigit, onClearCell }) => {
         Number 1
       </div>
 
-      {/* 🔹 Number 2 – LEFT of horizontal */}
       <div
         className="number-label-outside horizontal"
         style={{
@@ -85,7 +80,6 @@ const CrossNumberGrid = ({ grid, values, onDropDigit, onClearCell }) => {
         Number 2
       </div>
 
-      {/* GRID */}
       <div style={gridStyle} className="cross-number-grid">
         {gridArray.map((row, rowIdx) =>
           row.map((cell, colIdx) => {
