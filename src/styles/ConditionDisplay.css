@@ -1,0 +1,104 @@
+/* src/styles/ConditionDisplay.css */
+.condition-display {
+  background: #fef3c7;
+  border: 3px solid #fbbf24;
+  border-radius: 15px;
+  padding: 25px;
+  margin-bottom: 30px;
+}
+
+.condition-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #92400e;
+  margin-bottom: 20px;
+}
+
+.condition-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.condition-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 20px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.condition-pending {
+  background: white;
+  border-color: #e5e7eb;
+}
+
+.condition-valid {
+  background: #f0fdf4;
+  border-color: #86efac;
+}
+
+.condition-invalid {
+  background: #fef2f2;
+  border-color: #fca5a5;
+}
+
+.condition-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.icon-check {
+  background: #86efac;
+  color: #166534;
+}
+
+.icon-cross {
+  background: #fca5a5;
+  color: #991b1b;
+}
+
+.condition-content {
+  flex: 1;
+}
+
+.condition-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.condition-number {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fbbf24;
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.condition-type {
+  font-weight: 600;
+  color: #374151;
+  font-size: 14px;
+}
+
+.condition-description {
+  color: #4b5563;
+  line-height: 1.6;
+  margin: 0;
+}
