@@ -1,151 +1,194 @@
 # 🧩 Cross Numbers Game
 
-An interactive **Cross Number Puzzle Game** built using **React + Vite**, featuring drag-and-drop gameplay, progressive logical constraints, and a reward-based star system.
-
-This project emphasizes **problem-solving**, **logical correctness**, and **clean UI/UX design**.
-
----
-
-## 🌐 Live Demo
-
-👉 **Play the game here:**  
-(https://cross-numbers-game.vercel.app/)
+An interactive, level-based **cross-number puzzle game** built with **React**.  
+Players drag digits into a crossword-style grid to form two numbers while satisfying progressively complex mathematical constraints.
 
 ---
 
-## 🚀 Features
+## 🚀 Live Demo
 
-### 🎯 Core Gameplay
-- Drag digits into a cross-shaped grid
-- Form two numbers:
-  - Number 1 → Vertical
-  - Number 2 → Horizontal
-- Shared intersection digit handled logically
+🔗 **Live Project:** https://cross-numbers-game.vercel.app/
 
-### 🧠 Intelligent Constraints
-- Per-level mathematical rules:
-  - Even / Odd
-  - Digit sum
-  - Divisibility
-  - Number comparison
-  - Unique digits within numbers
-- Constraints increase in complexity level-by-level
-
-### 📈 Progressive Levels
-- 7 carefully designed levels
-- Each level:
-  - Adds more cells
-  - Introduces multiple simultaneous conditions
-  - Uses pre-validated digit pools to ensure solvability
-
-### ⭐ Reward System
-- Stars earned per level
-- Animated star accumulation
-- Total stars tracked across the game
-
-### 🏆 Completion Flow
-- Final Congratulations screen
-- Displays total stars earned
-- Restart option to replay the game
 
 ---
 
-## 🛠 Tech Stack
+## 📦 Tech Stack
 
-- Frontend: React (Hooks)
-- Build Tool: Vite
-- Styling: CSS3 (custom animations & responsive layout)
-- State Management: Custom React Hooks
-- Logic Engine: Rule-based validation system
-- Interaction: Native HTML Drag & Drop API
-
----
-
-## 📂 Project Structure
-
-cross-numbers-game  
-│  
-├── public  
-│  
-├── src  
-│   ├── components  
-│   │   ├── CrossNumberGrid.jsx  
-│   │   ├── DigitSelector.jsx  
-│   │   ├── LevelHeader.jsx  
-│   │   ├── ConditionDisplay.jsx  
-│   │   ├── IntroOverlay.jsx  
-│   │   └── ValidationFeedback.jsx  
-│   │  
-│   ├── hooks  
-│   │   ├── useGameState.js  
-│   │   └── useValidation.js  
-│   │  
-│   ├── utils  
-│   │   ├── validator.js  
-│   │   └── gridHelper.js  
-│   │  
-│   ├── data  
-│   │   ├── levels.js
-|   |   └── puzzleSchema.js
-│   │  
-│   ├── styles  
-│   │   ├── App.css  
-│   │   ├── CrossNumberGrid.css  
-│   │   ├── DigitSelector.css  
-│   │   ├── LevelHeader.css  
-│   │   ├── ConditionDisplay.css  
-│   │   ├── IntroOverlay.css  
-│   │   └── ValidationFeedback.css  
-│   │  
-│   ├── App.jsx
-|   ├── App.css
-│   └── main.jsx  
-│  
-├── index.html
-├── index.css  
-├── package.json  
-├── vite.config.js  
-└── README.md  
+- **Frontend:** React (Vite)
+- **Styling:** CSS (custom, no UI libraries)
+- **State Management:** Custom React hooks
+- **Validation Engine:** Rule-based condition validator
+- **Build Tool:** Vite
+- **Language:** JavaScript (ES6+)
 
 ---
 
-## ▶️ Run Locally
+## 🛠️ How to Run Locally
 
-1. Install dependencies  
-npm install  
+### 1️⃣ Clone the repository
+```bash
+git clone https://github.com/pranav-abhyankar/cross-numbers-game.git
+cd cross-numbers-game
+```
 
-2. Start development server  
-npm run dev  
+### 2️⃣ Install dependencies
+```bash
+npm install
+```
 
-3. Open in browser  
-http://localhost:5173  
+### 3️⃣ Start the development server
+```bash
+npm run dev
+```
 
----
-
-## 🧪 Game Design Highlights
-
-- Intersection-safe digit logic  
-- Guaranteed solvable levels  
-- Pure validation separated from UI  
-- Scalable rule-based architecture  
-- UX-focused drag-and-drop interaction  
-
----
-
-## 🔮 Future Enhancements
-
-- Timer-based scoring  
-- Leaderboard  
-- Mobile touch support  
-- Hint system  
-- Sound effects  
+### 4️⃣ Open in browser
+```text
+http://localhost:5173
+```
 
 ---
 
-## 📜 License
+## 🧠 Game Concept
 
-MIT License
+- The grid forms a **cross**
+- **Number 1** is formed vertically
+- **Number 2** is formed horizontally
+- Digits are dragged from a pool and placed into grid cells
+- Each level introduces **constraints** that must be satisfied
 
 ---
 
-⭐ If you like this project, don’t forget to star the repository!
+## 🧩 Puzzle Schema / Level Format
+
+Levels are defined in:
+
+```
+src/data/levels.js
+```
+
+### Example Level Structure
+
+```js
+{
+  id: "Q4",
+  difficulty: "medium",
+  stars: 4,
+  instruction: "Number 1 must have a digit sum of 15.",
+  conditions: [
+    {
+      type: "digit_sum",
+      number: 1,
+      target: 15,
+      description: "Sum of digits of Number 1 must be 15"
+    }
+  ],
+  grid: {
+    rows: 5,
+    cols: 5,
+    cells: [
+      { row: 0, col: 2, type: "input", numberGroup: 1 },
+      { row: 1, col: 2, type: "input", numberGroup: 1 },
+      { row: 2, col: 2, type: "input", numberGroup: "both" },
+      { row: 2, col: 1, type: "input", numberGroup: 2 },
+      { row: 2, col: 3, type: "input", numberGroup: 2 }
+    ]
+  },
+  availableDigits: [1, 2, 3, 4, 5, 6, 7, 8],
+  maxScore: 12
+}
+```
+
+---
+
+## 🔐 Supported Condition Types
+
+The validation engine supports:
+
+- `no_repeat_within_number`
+- `digit_sum`
+- `divisibility`
+- `even_odd`
+- `greater_than`
+- `difference_greater_than`
+- `total_sum_max`
+- `prime`
+
+Conditions can apply to:
+- Number 1
+- Number 2
+- Both numbers together
+
+---
+
+## ⚙️ Technical Decisions
+
+### ✅ Why Drag & Drop (HTML5)?
+- Lightweight
+- No external dependencies
+- Good browser support
+- Easy digit-locking when used
+
+### ✅ Why Custom Validator?
+- Puzzle rules are **domain-specific**
+- Easy to extend with new math constraints
+- Clear separation between UI and logic
+
+### ✅ Why Level-Driven Architecture?
+- Levels are **pure data**
+- New puzzles require **no code changes**
+- Easy to scale difficulty
+
+### ✅ Why No UI Library?
+- Full control over spacing & alignment
+- Avoids unnecessary bundle size
+- Pixel-perfect grid layout
+
+---
+
+## 🏆 Game Completion Flow
+
+- Stars are awarded per level
+- Total stars accumulate globally
+- After final level:
+  - Full-screen **Congratulations overlay**
+  - Displays total stars earned
+  - Restart option resets the game state
+
+---
+
+## ⚠️ Known Limitations
+
+- No keyboard navigation (mouse / touch only)
+- Drag-and-drop may feel different on mobile browsers
+- No persistence (progress resets on refresh)
+- Grid size is fixed per level (not dynamic resizing yet)
+- No accessibility labels (ARIA) implemented yet
+
+---
+
+## 🔮 Future Improvements
+
+- Save progress to localStorage
+- Add keyboard-based digit placement
+- Add hint system
+- Timer-based challenge mode
+- Level editor UI
+- Accessibility enhancements
+
+---
+
+## 📄 License
+
+MIT License  
+Feel free to use, modify, and build upon this project.
+
+---
+
+## 🙌 Acknowledgements
+
+Built as a **logic-first math puzzle system** with a strong focus on:
+- Correct constraints
+- Clean UI 
+- Progressive difficulty
+
+Enjoy solving! 🧠✨
